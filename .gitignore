@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-preview/
+preview.html
+.DS_Store
+*.log
+npm-cache/
