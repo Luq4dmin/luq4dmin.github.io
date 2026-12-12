@@ -8,18 +8,20 @@ import { experience } from '../data.js'
     <div class="max-w-4xl mx-auto px-6">
       <SectionHeading index="03" title="Experience" subtitle="The road so far — public service, freelancing, and print floors." />
 
-      <div class="relative pl-8 sm:pl-12">
-        <div class="timeline-line absolute left-2 sm:left-4 top-0 bottom-0 w-px"></div>
+      <div class="relative">
+        <!-- rail sits at the marker centre: 8px on mobile, 16px from sm up -->
+        <div class="timeline-line absolute left-[7.5px] sm:left-[15.5px] top-0 bottom-0 w-px" aria-hidden="true"></div>
 
         <div
           v-for="(job, i) in experience"
           :key="job.role"
-          class="relative mb-12 last:mb-0"
+          class="relative mb-12 pl-8 last:mb-0 sm:pl-12"
           v-reveal="{ delay: i * 100 }"
         >
           <span
-            class="absolute -left-8 sm:-left-12 top-1.5 w-4 h-4 rounded-full border-2 bg-bg"
+            class="absolute left-2 sm:left-4 top-[35px] w-4 h-4 -translate-x-1/2 rounded-full border-2 bg-bg"
             :class="job.current ? 'border-accent shadow-[0_0_16px_rgba(34,211,238,0.6)]' : 'border-accent-2'"
+            aria-hidden="true"
           ></span>
 
           <div class="corner-frame card-shine rounded-lg border border-line bg-bg-2 p-7">
@@ -39,7 +41,7 @@ import { experience } from '../data.js'
             </p>
             <ul class="space-y-2.5">
               <li v-for="p in job.points" :key="p" class="flex gap-3 text-sm text-fg/85 leading-relaxed">
-                <span class="text-accent mt-0.5 shrink-0 font-mono">▹</span>{{ p }}
+                <span class="text-accent mt-0.5 shrink-0 font-mono" aria-hidden="true">▹</span>{{ p }}
               </li>
             </ul>
           </div>

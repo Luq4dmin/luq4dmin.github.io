@@ -174,3 +174,24 @@ body {
   100% { transform: rotateY(0deg) scale(1); }
 }
 .theme-icon.spin { animation: theme-flip 0.5s ease; }
+
+/* ---------- Reduced motion ---------- */
+/* Content must never depend on an animation to become visible. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

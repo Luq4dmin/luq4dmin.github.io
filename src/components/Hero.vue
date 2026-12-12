@@ -1,12 +1,14 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { profile, stats } from '../data.js'
-import { useScramble } from '../composables.js'
+import { useScramble, prefersReducedMotion } from '../composables.js'
+
+const reducedMotion = prefersReducedMotion()
 
 const nameRef = ref('Muhammad Luqman')
-const { scrambleTo } = useScramble(nameRef)
+const { scrambleTo, stop } = useScramble(nameRef)
 
-const displayed = ref('')
+const displayed = ref(reducedMotion ? profile.roles[0] : '')
 const roleIndex = ref(0)
 const deleting = ref(false)
 let timer = null
@@ -30,10 +32,15 @@ function typeLoop() {
 }
 
 onMounted(() => {
+  if (reducedMotion) return
   setTimeout(() => scrambleTo('Muhammad Luqman'), 400)
   typeLoop()
 })
-onUnmounted(() => clearTimeout(timer))
+
+onUnmounted(() => {
+  clearTimeout(timer)
+  stop()
+})
 
 // fake terminal output
 const termLines = [
@@ -60,7 +67,8 @@ const termLines = [
           </p>
 
           <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl leading-[1.06] glitch" v-reveal="{ delay: 80 }">
-            <span v-html="nameRef"></span>
+            <span v-if="reducedMotion">{{ nameRef }}</span>
+            <span v-else v-html="nameRef"></span>
           </h1>
 
           <p class="mt-6 text-lg sm:text-xl text-muted font-mono h-8" v-reveal="{ delay: 160 }">
@@ -106,10 +114,13 @@ const termLines = [
                 <img
                   :src="profile.avatar"
                   alt="Muhammad Luqman"
+                  width="224"
+                  height="224"
+                  decoding="async"
                   class="w-full h-full rounded-full object-cover border-4 border-bg"
                 />
               </div>
-              <span class="absolute top-2 right-6 flex h-3 w-3">
+              <span class="absolute top-2 right-6 flex h-3 w-3" aria-hidden="true">
                 <span class="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
                 <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-400"></span>
               </span>
