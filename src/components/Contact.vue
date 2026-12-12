@@ -2,10 +2,16 @@
 import { profile } from '../data.js'
 
 const channels = [
-  { icon: '✉️', label: 'email', value: profile.email, href: `mailto:${profile.email}` },
-  { icon: '📱', label: 'phone', value: profile.phone, href: `tel:${profile.phone}` },
-  { icon: '🐙', label: 'github', value: '@Luq4dmin', href: profile.github },
-  { icon: '📄', label: 'resume', value: 'View full CV', href: 'https://luq4dmin.github.io' },
+  { icon: '✉️', label: 'email', value: profile.email, href: `mailto:${profile.email}`, external: false },
+  { icon: '📱', label: 'phone', value: profile.phone, href: `tel:${profile.phone.replace(/[^\d+]/g, '')}`, external: false },
+  { icon: '🐙', label: 'github', value: '@Luq4dmin', href: profile.github, external: true },
+  {
+    icon: '📍',
+    label: 'location',
+    value: profile.location,
+    href: 'https://www.google.com/maps/search/?api=1&query=Alor+Setar%2C+Kedah%2C+Malaysia',
+    external: true,
+  },
 ]
 </script>
 
@@ -29,12 +35,12 @@ const channels = [
           v-for="c in channels"
           :key="c.label"
           :href="c.href"
-          target="_blank"
-          rel="noopener"
+          :target="c.external ? '_blank' : undefined"
+          :rel="c.external ? 'noopener noreferrer' : undefined"
           class="corner-frame card-shine group flex items-center gap-4 rounded-lg border border-line bg-bg-2 p-5 hover:-translate-y-1 transition-all"
         >
-          <span class="text-2xl">{{ c.icon }}</span>
-          <span>
+          <span class="text-2xl" aria-hidden="true">{{ c.icon }}</span>
+          <span class="min-w-0">
             <span class="block text-xs text-muted">&gt; {{ c.label }}:</span>
             <span class="block font-medium group-hover:text-accent transition-colors break-all">{{ c.value }}</span>
           </span>
@@ -46,7 +52,7 @@ const channels = [
   <footer class="border-t border-line py-8">
     <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-muted">
       <p>
-        <span class="text-accent">&lt;/&gt;</span> vue3 · tailwind4 · bun — designed & built by luq4dmin
+        <span class="text-accent">&lt;/&gt;</span> vue3 · tailwind4 · bun — designed &amp; built by luq4dmin
       </p>
       <p>© {{ new Date().getFullYear() }} {{ profile.fullName }}</p>
       <a href="#home" class="hover:text-accent transition-colors">cd ~ ↑</a>

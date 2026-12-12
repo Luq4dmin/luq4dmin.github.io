@@ -4,7 +4,7 @@ export const profile = {
   roles: ["Resource Officer", "Developer", "Designer", "Tech Solver"],
   tagline: "Bridging public service with clean code and bold design.",
   location: "Alor Setar, Kedah, Malaysia",
-  email: "m.luqman@kedah.gov.com",
+  email: "m.luqman@kedah.gov.my",
   phone: "013-4856762",
   github: "https://github.com/Luq4dmin",
   avatar: "https://avatars.githubusercontent.com/u/66191105",
